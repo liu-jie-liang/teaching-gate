@@ -9,6 +9,10 @@
 
 ask-coach 输出 `Use Skill: teaching-gate` 指令，或 learning-coach 在生成教学文件前触发。用户认为你即将跳过验证步骤。认真对待。不反驳。完整走完管线，等用户说"确认"。
 
+## Step 0: 解析触发文本
+
+从 ask-coach 或 learning-coach 的触发文本中提取：涉及哪个知识点（关键词用于 grep）、哪个文件、违反哪条规则、期望状态是什么。这是后续 Step 2 做 grep 搜索和 Step 4 执行验证的基础。
+
 ## Step 1: 读门禁规则
 
 读这份文件（不靠记忆）：
