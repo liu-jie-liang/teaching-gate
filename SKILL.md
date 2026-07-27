@@ -15,6 +15,7 @@ description: "Mandatory checkpoint: invoked by ask-coach or learning-coach when 
 
 - `{workspace}/config/GATE_RULES.md` — 强制流程 + 禁止行为（项目工作区下的 config/ 目录）
 - `{workspace}/config/ENV.md` — 运行环境（写实验脚本直接用，项目工作区下的 config/ 目录）
+- `{workspace}/config/RULES.md` — 全部教学规则
 
 ### Step 2: 声明改动计划
 
@@ -40,7 +41,7 @@ description: "Mandatory checkpoint: invoked by ask-coach or learning-coach when 
 
 ## 关键原则
 
-- 验证 = 跑代码实验，不是只查文档
+- 验证 = 先查文档 → 不确定才实验
 - 禁止跨来源推断
 - 门禁规则来自 GATE_RULES.md，不硬编码
 

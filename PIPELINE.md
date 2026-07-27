@@ -15,6 +15,7 @@ ask-coach 输出 `Use Skill: teaching-gate` 指令，或 learning-coach 在生�
 
 - `{workspace}/config/GATE_RULES.md` — 强制流程 + 禁止行为（项目工作区下的 config/ 目录）
 - `{workspace}/config/ENV.md` — 运行环境（写 verify_XX.py 时直接用，不问用户，项目工作区下的 config/ 目录）
+- `{workspace}/config/RULES.md` — 全部教学规则
 
 ## Step 2: 声明改动计划
 
@@ -60,6 +61,6 @@ ask-coach 输出 `Use Skill: teaching-gate` 指令，或 learning-coach 在生�
 门禁规则来自 `{workspace}/config/GATE_RULES.md`（项目工作区下的 config/ 目录），不硬编码在本 skill 中。
 
 关键执行原则：
-- **验证 = 跑代码实验**，不是只查文档（GATE_RULES.md 禁止行为 #3）
+- **验证 = 先查文档 → 不确定才实验**（GATE_RULES.md 禁止行为 #3 + RULES.md 第十四条）
 - **禁止跨来源推断**（GATE_RULES.md 禁止行为 #2）
 - 实验脚本路径见 `{workspace}/config/GATE_RULES.md`（项目工作区下的 config/ 目录），环境见 ENV.md
