@@ -11,7 +11,7 @@ description: "Mandatory checkpoint: invoked by ask-coach or learning-coach when 
 
 ## 触发时机
 
-ask-coach 输出 `Use Skill: teaching-gate` 指令，或 learning-coach 在生成教学文件前触发。用户认为你即将跳过验证步骤。认真对待。不反驳。完整走完管线，等用户说"确认"。
+**learning-coach 触发——分支 A 生成教学文件前，或收到以 `Use Skill: teaching-gate` 开头的 ask-coach 粘贴文本（涉及修改教学文件）时**。用户认为你即将跳过验证步骤。认真对待。不反驳。完整走完管线，等用户说"确认"。
 
 ## 执行要点
 

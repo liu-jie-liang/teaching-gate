@@ -4,8 +4,8 @@
 
 ## 什么时候被触发
 
-- ask-coach 输出的精确指令以 `Use Skill: teaching-gate` 开头
-- learning-coach 在生成教学文件前自动触发
+- learning-coach 分支 A 生成教学文件前自动触发
+- learning-coach 收到 ask-coach 粘贴的 `Use Skill: teaching-gate` 指令（涉及修改教学文件）时触发
 
 ## 安装
 
@@ -20,14 +20,14 @@ cp -r teaching-gate ~/.trae/skills/
 ## 调用链
 
 ```
-ask-coach                    teaching-gate              learning-coach
-    │                             │                          │
-    ├─ 输出精确指令               ├─ 被触发后自动执行          ├─ 分支 A 生成教学前
-    │   含 Use Skill:    ───────→├─ 读 GATE_RULES.md         │   触发 ──────────→
-    │   teaching-gate             ├─ 验证 → 报告              │
-    │                             └─ 批准后执行               │
-    ▼                             ▼                          ▼
-  诊断                          验证执行                   生成教学文件
+ask-coach              （用户粘贴）            learning-coach               teaching-gate
+   │                        │                      │                            │
+   ├─ 输出精确指令          │                      ├─ 收到粘贴文本              ├─ 被 learning-coach 触发
+   │   含 Use Skill: ──────→ 复制回学习会话 ──────→ │  或分支 A 生成教学前       ├─ 读 GATE_RULES.md
+   │   teaching-gate        │                      ├─ 触发 ────────────────────→ ├─ 验证 → 报告
+   │                        │                      │                            └─ 批准后执行
+   ▼                        ▼                      ▼                            ▼
+ 诊断（只输出文本）                               中转（触发）                验证执行（执行）
 ```
 
 ## 已验证
